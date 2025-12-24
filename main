@@ -1,0 +1,29 @@
+name: SecDim
+
+on: push
+
+jobs:
+  secdim:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Get changed files
+      id: changed-files
+      uses: tj-actions/changed-files@v45
+
+    - name: List all changed files
+      env:
+        ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+      run: |
+          for file in ${ALL_CHANGED_FILES}; do
+            echo "$file was changed"
+          done
+
+    - name: Install Python dependencies
+      uses: insightsengineering/pip-action@v2
+      with:
+        requirements: requirements.txt
+
+    - name: Run Hello SecDim script
+      run: python app.py
